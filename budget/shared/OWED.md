@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$900.21**
+## Tucker owes Dani **$1,045.90**
 
-_Last changed 2026-11-29 18:30 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-11-29 18:31 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -12,13 +12,14 @@ _Last changed 2026-11-29 18:30 UTC from Dani's linked accounts. Shared items onl
 
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
-| 2026-11 | $10,035 | $5,030 | $6,983 | -$1,965 |
+| 2026-11 | $10,327 | $5,176 | $6,983 | -$1,820 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 
 ### 2026-11
 
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
+| 2026-11-29 | Costco Boca Raton (groceries, drinks, dog treats) (paid by Dani, split 50/50; entered from the receipt) | household bill | $291.37 | $145.69 |
 | 2026-11-26 | Walmart Bentonville | joint card | $-19.87 | -$9.94 |
 | 2026-11-26 | Walmart Bentonville | joint card | $90.78 | $45.39 |
 | 2026-11-25 | Walmart | joint card | $44.76 | $22.38 |
