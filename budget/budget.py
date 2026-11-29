@@ -997,7 +997,9 @@ def cmd_statement(args) -> None:
     def group(x):
         k = x["kind"]
         if k == "household bill":
-            return "Mortgage" if x.get("category") == "Housing" else "Household utilities"
+            if x.get("category") == "Housing":
+                return "Mortgage"
+            return "Household utilities" if x.get("category") == "Utilities" else "Groceries and other household"
         if k == "joint card":
             return "Gold card charges"
         if k in ("trip", "carried over"):
@@ -1012,7 +1014,7 @@ def cmd_statement(args) -> None:
         g = group(x)
         if g:
             groups[g].append(x)
-    order = ["Mortgage", "Household utilities", "Gold card charges", "Trips and one-offs", f"Money {me} sent {partner}", f"Payments from {partner}"]
+    order = ["Mortgage", "Household utilities", "Groceries and other household", "Gold card charges", "Trips and one-offs", f"Money {me} sent {partner}", f"Payments from {partner}"]
     m = lambda v: f"-${-v:,.2f}" if v < 0 else f"${v:,.2f}"
     zelle = args.zelle or "Dani"
     owes_line = (f"You owe {me} {m(total)}." if total > 0.005 else
@@ -1031,15 +1033,21 @@ def cmd_statement(args) -> None:
     if total > 0.005:
         T += [f"To pay, send {m(total)} with Zelle to {me} at {zelle}. Open your bank app, choose Send with Zelle, and enter that number.",
               "Zelle payments are picked up automatically, so you don't need to tell me when you've paid.", ""]
+    # Hand-entered rows carry a note saying where they came from; show it so every number is explained.
+    label = lambda x: x["what"] + (f" ({x['note']})" if x["key"].startswith("manual|") and x.get("note") else "")
     T.append(f"Every item for {month_name} (your half):")
     for g in order:
+        if groups.get(g):
+            T += ["", f"{g}:"]
         for x in groups.get(g, []):
             T.append(f"  {x['date'][5:]}  {x['what'][:48]:48}  {m(x['total']):>11}  your part {m(x['share'])}")
-    T += ["", "Shared costs are split 50/50: the mortgage, utilities, every Gold card charge and shared trips.",
+            if x["key"].startswith("manual|") and x.get("note"):
+                T.append(f"         {x['note']}")
+    T += ["", "Shared costs are split 50/50: the mortgage, utilities, every Gold card charge, shared trips and anything else we agreed to split.",
           "This email was put together automatically from Dani's accounts by Claude."]
     # HTML
     rows = "".join(
-        f"<tr><td style='padding:4px 8px;color:#666'>{H.escape(x['date'][5:])}</td><td style='padding:4px 8px'>{H.escape(x['what'])}</td>"
+        f"<tr><td style='padding:4px 8px;color:#666'>{H.escape(x['date'][5:])}</td><td style='padding:4px 8px'>{H.escape(label(x))}</td>"
         f"<td style='padding:4px 8px;color:#666'>{H.escape(group(x))}</td><td style='padding:4px 8px;text-align:right'>{m(x['total'])}</td>"
         f"<td style='padding:4px 8px;text-align:right;font-weight:600'>{m(x['share'])}</td></tr>"
         for g in order for x in groups.get(g, []))
@@ -1065,7 +1073,7 @@ def cmd_statement(args) -> None:
 <tr style="color:#666"><th style="text-align:left;padding:4px 8px">Date</th><th style="text-align:left;padding:4px 8px">What</th><th style="text-align:left;padding:4px 8px">Type</th><th style="text-align:right;padding:4px 8px">Amount</th><th style="text-align:right;padding:4px 8px">Your part</th></tr>
 {rows}
 </table>
-<p style="color:#666;font-size:13px;margin-top:20px">Shared costs are split 50/50: the mortgage, utilities, every Gold card charge and shared trips. This email was put together automatically from Dani's accounts by Claude.</p>
+<p style="color:#666;font-size:13px;margin-top:20px">Shared costs are split 50/50: the mortgage, utilities, every Gold card charge, shared trips and anything else we agreed to split. This email was put together automatically from Dani's accounts by Claude.</p>
 </div>"""
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)

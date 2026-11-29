@@ -609,8 +609,8 @@
   {
    "key": "manual|costco-2026-11-29",
    "date": "2026-11-29",
-   "what": "Costco Boca Raton (groceries, drinks, dog treats)",
-   "note": "paid by Dani, split 50/50; entered from the receipt",
+   "what": "Costco Boca Raton",
+   "note": "groceries, drinks and dog treats; paid by Dani, from the receipt",
    "account": "",
    "category": "Groceries",
    "total": 291.37,
@@ -619,5 +619,5 @@
    "locked": true
   }
  ],
- "updated": "2026-11-29 18:31 UTC"
+ "updated": "2026-11-29 18:32 UTC"
 }
