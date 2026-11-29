@@ -577,6 +577,16 @@
    "share": 35.05
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-f727284b-7e6b-4a73-933f-884d502552e5",
+   "date": "2026-11-25",
+   "what": "Walmart",
+   "account": "American Express Gold Ca",
+   "category": "Shopping",
+   "total": 44.76,
+   "kind": "joint card",
+   "share": 22.38
+  },
+  {
    "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-26085ccf-62e6-42b5-b420-58e7ac971381",
    "date": "2026-11-26",
    "what": "Walmart Bentonville",
@@ -597,5 +607,5 @@
    "share": -9.94
   }
  ],
- "updated": "2026-11-28 00:18 UTC"
+ "updated": "2026-11-29 00:17 UTC"
 }
