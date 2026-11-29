@@ -19,7 +19,7 @@ _Last changed 2026-11-29 18:29 UTC from Dani's linked accounts. Shared items onl
 
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
-| 2026-11-27 | Costco (paid by Dani on BofA debit, split 50/50; entered by hand) | household bill | $312.00 | $156.00 |
+| 2026-11-28 | Costco (paid by Dani on BofA debit, split 50/50; entered by hand) | household bill | $312.00 | $156.00 |
 | 2026-11-26 | Walmart Bentonville | joint card | $-19.87 | -$9.94 |
 | 2026-11-26 | Walmart Bentonville | joint card | $90.78 | $45.39 |
 | 2026-11-25 | Walmart | joint card | $44.76 | $22.38 |
