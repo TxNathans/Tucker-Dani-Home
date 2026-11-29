@@ -54,6 +54,7 @@ SHARED_SPLIT = SHARED / "split.json"
 SHARED_RULES = SHARED / "categories.json"
 LEDGER_JSON = SHARED / "ledger.json"
 LEDGER_MD = SHARED / "OWED.md"
+STATEMENTS_JSON = SHARED / "statements.json"  # one record per monthly email: when it was cut and what it said
 SHARED_OVERRIDES = SHARED / "overrides.json"  # {row_id: partner's percent} set on the shared dashboard
 
 
@@ -898,6 +899,15 @@ def shared_items(con, cfg: dict, since: str) -> list[dict]:
     return out
 
 
+def now_stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def added_at(e: dict) -> str:
+    """When an entry joined the ledger. Entries from before stamps existed count as added on their own date."""
+    return e.get("added") or f"{e['date']}T00:00:00Z"
+
+
 def bill_mortgage_upfront(ledger: dict, cfg: dict, today: date):
     """On the 1st (or the first run of a month), add the partner's half of this month's mortgage.
 
@@ -915,7 +925,8 @@ def bill_mortgage_upfront(ledger: dict, cfg: dict, today: date):
     their = (100 - float(cfg.get("my_share_pct", 50))) / 100
     e = {"key": f"mortgage|{ym}", "date": f"{ym}-01", "what": f"Mortgage for {today.strftime('%B')}",
          "note": "billed on the 1st; drafts around the 6th", "account": "", "category": "Housing",
-         "total": last["total"], "kind": "household bill", "share": round(last["total"] * their, 2), "locked": True}
+         "total": last["total"], "kind": "household bill", "share": round(last["total"] * their, 2), "locked": True,
+         "added": now_stamp()}
     E.append(e)
     return e
 
@@ -944,9 +955,12 @@ def cmd_ledger(args) -> None:
                             and abs((date.fromisoformat(e["date"]) - d).days) <= 5), None)
                 if dup:
                     ledger["entries"].remove(dup)
+                    if dup.get("added"):
+                        item["added"] = dup["added"]  # same payment, so it stays in the statement it was first in
                     have.pop(dup["key"], None)
                     changed = True
                     print(f"  Bank now shows the {dup['date']} payment entered by hand (${dup['total']:,.2f}); using the bank's row instead.")
+            item.setdefault("added", now_stamp())
             ledger["entries"].append(item)
             have[item["key"]] = item
             added.append(item)
@@ -1046,15 +1060,30 @@ def cmd_statement(args) -> None:
                       "kind": f"from {partner}", "total": float(p["amount"]), "share": -float(p["amount"]), "category": ""})
     ym = args.month or date.today().strftime("%Y-%m")
     month_name = datetime.strptime(ym, "%Y-%m").strftime("%B %Y")
-    pays = sorted((x for x in E if x["kind"].startswith(f"from {partner}")), key=lambda x: x["date"])
-    last_pay = pays[-1] if pays else None
-    cut = last_pay["date"] if last_pay else ""
-    before = sum(x["share"] for x in E if x["date"] <= cut)
-    items = sorted([x for x in E if x["date"] > cut and abs(x["share"]) > 0.005], key=lambda x: (x["date"], x["key"]))
-    total = before + sum(x["share"] for x in items)
     m = lambda v: f"-${-v:,.2f}" if v < 0 else f"${v:,.2f}"
     day = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-    left_label = (f"Still owed after your {day(cut)} payment of {m(last_pay['total'])}" if last_pay else "Balance before these charges")
+    history = json.loads(STATEMENTS_JSON.read_text()) if STATEMENTS_JSON.exists() else []
+    prev = max((r for r in history if r["month"] < ym), key=lambda r: r["month"], default=None)
+    adjust = 0.0
+    if prev:
+        # 1st-to-1st: start from what the last email said, then everything that joined the ledger since it was sent
+        # (payments, the month's charges, this month's mortgage, and any older charge that posted late).
+        before = prev["owed"]
+        adjust = round(sum(x["share"] for x in E if added_at(x) <= prev["cut"]) - before, 2)
+        items = [x for x in E if added_at(x) > prev["cut"] and abs(x["share"]) > 0.005]
+        left_label = f"Owed on your {day(prev['month'] + '-01')} statement"
+        since = f"since your {day(prev['month'] + '-01')} statement"
+    else:
+        # First email: start after the partner's last payment.
+        pays = sorted((x for x in E if x["kind"].startswith(f"from {partner}")), key=lambda x: x["date"])
+        last_pay = pays[-1] if pays else None
+        cut = last_pay["date"] if last_pay else ""
+        before = sum(x["share"] for x in E if x["date"] <= cut)
+        items = [x for x in E if x["date"] > cut and abs(x["share"]) > 0.005]
+        left_label = (f"Still owed after your {day(cut)} payment of {m(last_pay['total'])}" if last_pay else "Balance before these charges")
+        since = f"since your {day(cut)} payment" if last_pay else "so far"
+    items.sort(key=lambda x: (x["date"], x["key"]))
+    total = round(before + adjust + sum(x["share"] for x in items), 2)
 
     def group(x):
         k = x["kind"]
@@ -1074,18 +1103,17 @@ def cmd_statement(args) -> None:
     groups: dict[str, list] = defaultdict(list)
     for x in items:
         groups[group(x)].append(x)
-    order = ["Mortgage", "Household utilities", "Groceries and other household", "Gold card charges", "Trips and one-offs",
-             f"Money {me} sent {partner}", f"Payments from {partner}", "Other"]
+    order = [f"Payments from {partner}", f"Money {me} sent {partner}", "Mortgage", "Household utilities",
+             "Groceries and other household", "Gold card charges", "Trips and one-offs", "Other"]
     zelle = args.zelle or me
     owes_line = (f"You owe {me} {m(total)}." if total > 0.005 else
                  f"{me} owes you {m(-total)}." if total < -0.005 else f"You and {me} are even.")
     subject = (f"Shared bills for {month_name}: you owe {me} {m(total)}" if total > 0.005 else f"Shared bills for {month_name}")
     label = lambda x: x["what"] + (f" ({x['note']})" if x.get("note") else "")
-    since = f"since your {day(cut)} payment" if last_pay else "so far"
 
     # Plain text
     T = [f"Hi {partner},", "", f"Here are our shared bills for {month_name}. {owes_line}", "",
-         f"{left_label}: {m(before)}"]
+         f"{left_label}: {m(before)}"] + ([f"Changes to earlier charges: {m(adjust)}"] if abs(adjust) > 0.005 else [])
     for g in order:
         if g in groups:
             T.append(f"{g}: {m(sum(x['share'] for x in groups[g]))}")
@@ -1093,7 +1121,7 @@ def cmd_statement(args) -> None:
     if total > 0.005:
         T += [f"To pay, send {m(total)} with Zelle to {me} at {zelle}. Open your bank app, choose Send with Zelle, and enter that number.",
               "Zelle payments are picked up automatically, so you don't need to tell me when you've paid.", ""]
-    T.append(f"Every charge {since} (your half):")
+    T.append(f"Everything {since} (your half):")
     for g in order:
         if groups.get(g):
             T += ["", f"{g}:"]
@@ -1112,6 +1140,9 @@ def cmd_statement(args) -> None:
     dot = lambda g: f"<span style='display:inline-block;width:9px;height:9px;border-radius:50%;background:{dots.get(g, '#9ca3af')};margin-right:8px'></span>"
     summary_rows = (f"<tr><td style='padding:10px 0;color:{MUTED};border-bottom:1px solid {LINE}'>{E_(left_label)}</td>"
                     f"<td style='padding:10px 0;text-align:right;border-bottom:1px solid {LINE}'>{m(before)}</td></tr>")
+    if abs(adjust) > 0.005:
+        summary_rows += (f"<tr><td style='padding:10px 0;color:{MUTED};border-bottom:1px solid {LINE}'>Changes to earlier charges</td>"
+                         f"<td style='padding:10px 0;text-align:right;border-bottom:1px solid {LINE}'>{m(adjust)}</td></tr>")
     summary_rows += "".join(
         f"<tr><td style='padding:10px 0;border-bottom:1px solid {LINE}'>{dot(g)}{E_(g)}</td>"
         f"<td style='padding:10px 0;text-align:right;border-bottom:1px solid {LINE}'>{m(sum(x['share'] for x in groups[g]))}</td></tr>"
@@ -1154,7 +1185,7 @@ def cmd_statement(args) -> None:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px">{summary_rows}</table>
 </td></tr>
 <tr><td style="padding:18px 26px 8px">
-<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:700">Every charge {E_(since)}</div>
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:700">Everything {E_(since)}</div>
 <div style="font-size:13px;color:{MUTED};margin-top:4px">The amount on the right is your half.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{sections}</table>
 </td></tr>
@@ -1167,6 +1198,9 @@ Shared costs are split 50/50: the mortgage (billed on the 1st for that month), u
     (out / "statement.txt").write_text("\n".join(T) + "\n")
     (out / "statement.html").write_text(Hh)
     (out / "subject.txt").write_text(subject + "\n")
+    if args.record:
+        history = [r for r in history if r["month"] != ym] + [{"month": ym, "cut": now_stamp(), "owed": total}]
+        STATEMENTS_JSON.write_text(json.dumps(sorted(history, key=lambda r: r["month"]), indent=1) + "\n")
     print(subject)
 
 
@@ -1511,6 +1545,7 @@ def main() -> None:
     s.add_argument("--month", help="YYYY-MM the bill is for (default: this month)")
     s.add_argument("--zelle", help="phone or email to show for Zelle")
     s.add_argument("--payments", help="JSON list of extra payments recorded on the dashboard")
+    s.add_argument("--record", action="store_true", help="save this as the email that was sent (the next one starts from it)")
     s.set_defaults(fn=cmd_statement)
     s = sub.add_parser("export-personal", help="files for Dani's private money dashboard")
     s.add_argument("out_dir")
