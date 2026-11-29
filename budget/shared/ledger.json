@@ -605,7 +605,19 @@
    "total": -19.87,
    "kind": "joint card",
    "share": -9.94
+  },
+  {
+   "key": "manual|costco-2026-11-27",
+   "date": "2026-11-27",
+   "what": "Costco",
+   "note": "paid by Dani on BofA debit, split 50/50; entered by hand",
+   "account": "",
+   "category": "Groceries",
+   "total": 312.0,
+   "kind": "household bill",
+   "share": 156.0,
+   "locked": true
   }
  ],
- "updated": "2026-11-29 00:17 UTC"
+ "updated": "2026-11-29 18:29 UTC"
 }
