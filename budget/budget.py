@@ -1003,6 +1003,31 @@ def cmd_ledger(args) -> None:
         print(f"  + {e['date']} {e['what']} [{e['kind']}] {partner}'s part {e['share']:+,.2f}")
 
 
+CITY_TAILS = ["west palm beach", "boynton beach", "delray beach", "boca raton", "bentonville", "san francisco", "scarborough",
+              "baltimore", "portland", "beach"]
+NAME_FIXES = {"wholefds": "Whole Foods", "joe s": "Joe's", "tfk": "True Food Kitchen", "pbi": "PBI", "hudsonnews st": "Hudson News",
+              "boynton beach ut": "Boynton Beach water", "fpl direct debit": "FPL electric", "cmg": "CMG", "chilis": "Chili's"}
+
+
+def nice_name(what: str) -> str:
+    """Make a card description readable for the statement: drop processor prefixes, store numbers and the city
+    the bank glues onto the end ("Gizzis Coffeedelray Beach" -> "Gizzis Coffee")."""
+    t = re.sub(r"^(aplpay|tst\*|sq \*|sq\*|pp\*)\s*", "", what.strip(), flags=re.I)
+    t = re.sub(r"\s*#\s*\d+.*$", "", t)
+    t = re.sub(r"\s+(inc|llc)\b.*$", "", t, flags=re.I)
+    for city in CITY_TAILS:
+        low = t.lower()
+        if low.endswith(city) and len(low) > len(city) + 3:
+            t = t[: -len(city)].rstrip(" -*,")
+            break
+    t = re.sub(r"[\s\d-]+$", "", t) if re.search(r"\d{3}-", t) else re.sub(r"\s*-\s*$", "", t)
+    t = re.sub(r"'S\b", "'s", t)
+    for k, v in NAME_FIXES.items():
+        t = re.sub(rf"\b{re.escape(k)}\b", v, t, flags=re.I)
+    t = re.sub(r"\s+[A-Z][a-z]*$", lambda mm: "" if mm.group(0).strip().lower() in ("dbr", "boy", "dedelray") else mm.group(0), t)
+    return t.strip() or what
+
+
 def cmd_statement(args) -> None:
     """Statement for the partner, sent on the 1st: what was left after their last payment, then every
     shared charge since that payment (this month's mortgage included), and the total.
@@ -1073,42 +1098,70 @@ def cmd_statement(args) -> None:
         if groups.get(g):
             T += ["", f"{g}:"]
         for x in groups.get(g, []):
-            T.append(f"  {day(x['date']):6}  {x['what'][:48]:48}  {m(x['total']):>11}  your part {m(x['share'])}")
+            T.append(f"  {day(x['date']):6}  {nice_name(x['what'])[:40]:40}  {m(x['total']):>10}  your half {m(x['share'])}")
             if x.get("note"):
                 T.append(f"          {x['note']}")
     T += ["", "Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, "
           "shared trips and anything else we agreed to split. Anything you've already paid for isn't listed again.",
           f"This email was put together automatically from {me}'s accounts by Claude."]
-    # HTML
-    td = "padding:4px 8px"
-    rows = "".join(
-        f"<tr><td style='{td};color:#666;white-space:nowrap'>{H.escape(day(x['date']))}</td><td style='{td}'>{H.escape(label(x))}</td>"
-        f"<td style='{td};color:#666'>{H.escape(g)}</td><td style='{td};text-align:right'>{m(x['total'])}</td>"
-        f"<td style='{td};text-align:right;font-weight:600'>{m(x['share'])}</td></tr>"
-        for g in order for x in groups.get(g, []))
-    summary = "".join(f"<tr><td style='{td}'>{H.escape(g)}</td><td style='{td};text-align:right'>{m(sum(x['share'] for x in groups[g]))}</td></tr>"
-                      for g in order if g in groups)
-    pay = (f"<p style='font-size:16px'><b>To pay:</b> send <b>{m(total)}</b> with Zelle to {H.escape(me)} at <b>{H.escape(zelle)}</b>. "
-           "Open your bank app, choose Send with Zelle, and enter that number. Zelle payments are picked up automatically, "
-           "so you don't need to tell me when you've paid.</p>") if total > 0.005 else ""
-    Hh = f"""<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#222;max-width:640px">
-<p>Hi {H.escape(partner)},</p>
-<p>Here are our shared bills for {H.escape(month_name)}.</p>
-<p style="font-size:28px;margin:12px 0"><b>{H.escape(owes_line)}</b></p>
+    # HTML email: inline styles and tables only, so it looks the same in Gmail, Apple Mail and Outlook.
+    E_ = H.escape
+    INK, MUTED, LINE, BG, ACCENT = "#1f2933", "#6b7280", "#ece7df", "#f6f3ee", "#2f6f5e"
+    dots = {"Mortgage": "#2f6f5e", "Household utilities": "#d08c2e", "Groceries and other household": "#7a9a3a",
+            "Gold card charges": "#b8902f", "Trips and one-offs": "#5b6fb5", "Other": "#9ca3af"}
+    dot = lambda g: f"<span style='display:inline-block;width:9px;height:9px;border-radius:50%;background:{dots.get(g, '#9ca3af')};margin-right:8px'></span>"
+    summary_rows = (f"<tr><td style='padding:10px 0;color:{MUTED};border-bottom:1px solid {LINE}'>{E_(left_label)}</td>"
+                    f"<td style='padding:10px 0;text-align:right;border-bottom:1px solid {LINE}'>{m(before)}</td></tr>")
+    summary_rows += "".join(
+        f"<tr><td style='padding:10px 0;border-bottom:1px solid {LINE}'>{dot(g)}{E_(g)}</td>"
+        f"<td style='padding:10px 0;text-align:right;border-bottom:1px solid {LINE}'>{m(sum(x['share'] for x in groups[g]))}</td></tr>"
+        for g in order if g in groups)
+    summary_rows += (f"<tr><td style='padding:12px 0 0;font-weight:700'>Total</td>"
+                     f"<td style='padding:12px 0 0;text-align:right;font-weight:700'>{m(total)}</td></tr>")
+    sections = ""
+    for g in order:
+        if not groups.get(g):
+            continue
+        sub = sum(x["share"] for x in groups[g])
+        sections += (f"<tr><td colspan='2' style='padding:22px 0 6px;border-bottom:2px solid {LINE}'>"
+                     f"<table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>"
+                     f"<td style='font-weight:700;font-size:15px'>{dot(g)}{E_(g)}</td>"
+                     f"<td style='text-align:right;font-weight:700;font-size:15px'>{m(sub)}</td></tr></table></td></tr>")
+        for x in groups[g]:
+            note = f"<div style='color:{MUTED};font-size:12px;margin-top:2px'>{E_(x['note'])}</div>" if x.get("note") else ""
+            sections += (f"<tr><td style='padding:10px 0;border-bottom:1px solid {LINE};vertical-align:top'>"
+                         f"<div style='font-size:14px'>{E_(nice_name(x['what']))}</div>"
+                         f"<div style='color:{MUTED};font-size:12px;margin-top:2px'>{E_(day(x['date']))} &middot; {('refund ' + m(-x['total'])) if x['total'] < 0 else ('total ' + m(x['total']))}</div>{note}</td>"
+                         f"<td style='padding:10px 0;border-bottom:1px solid {LINE};text-align:right;vertical-align:top;font-size:14px;font-weight:600;white-space:nowrap'>{m(x['share'])}</td></tr>")
+    pay = (f"<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:22px'><tr>"
+           f"<td style='background:#e8f2ee;border-radius:12px;padding:16px 18px'>"
+           f"<div style='font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{ACCENT};font-weight:700'>How to pay</div>"
+           f"<div style='font-size:16px;margin-top:6px'>Zelle <b>{m(total)}</b> to {E_(me)} at <b style='white-space:nowrap'>{E_(zelle)}</b></div>"
+           f"<div style='color:{MUTED};font-size:13px;margin-top:6px'>Open your bank app, choose Send with Zelle, and enter that number. "
+           f"Payments are picked up automatically, so there's no need to tell {E_(me)}.</div></td></tr></table>") if total > 0.005 else ""
+    headline = (f"you owe {E_(me)}" if total > 0.005 else f"{E_(me)} owes you" if total < -0.005 else "you're even")
+    Hh = f"""<div style="background:{BG};padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:{INK}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px">
+<tr><td style="padding:28px 26px 8px">
+<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:{MUTED};font-weight:700">Shared bills &middot; {E_(month_name)}</div>
+<div style="font-size:15px;margin-top:14px">Hi {E_(partner)}, here's where we are.</div>
+<div style="font-size:42px;font-weight:800;letter-spacing:-.02em;margin-top:6px;color:{ACCENT}">{m(abs(total))}</div>
+<div style="font-size:15px;color:{MUTED}">{headline}</div>
 {pay}
-<h3 style="margin:20px 0 6px">Summary</h3>
-<table style="border-collapse:collapse;font-size:14px">
-<tr><td style="{td}">{H.escape(left_label)}</td><td style="{td};text-align:right">{m(before)}</td></tr>
-{summary}
-<tr><td style="padding:6px 8px;border-top:1px solid #ccc"><b>Total you owe now</b></td><td style="padding:6px 8px;border-top:1px solid #ccc;text-align:right"><b>{m(total)}</b></td></tr>
-</table>
-<h3 style="margin:20px 0 6px">Every charge {H.escape(since)}</h3>
-<table style="border-collapse:collapse;font-size:13px">
-<tr style="color:#666"><th style="text-align:left;{td}">Date</th><th style="text-align:left;{td}">What</th><th style="text-align:left;{td}">Type</th><th style="text-align:right;{td}">Amount</th><th style="text-align:right;{td}">Your part</th></tr>
-{rows}
-</table>
-<p style="color:#666;font-size:13px;margin-top:20px">Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, shared trips and anything else we agreed to split. Anything you've already paid for isn't listed again. This email was put together automatically from {H.escape(me)}'s accounts by Claude.</p>
-</div>"""
+</td></tr>
+<tr><td style="padding:22px 26px 4px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:700;margin-bottom:4px">How it adds up</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px">{summary_rows}</table>
+</td></tr>
+<tr><td style="padding:18px 26px 8px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:700">Every charge {E_(since)}</div>
+<div style="font-size:13px;color:{MUTED};margin-top:4px">The amount on the right is your half.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{sections}</table>
+</td></tr>
+<tr><td style="padding:18px 26px 26px;color:{MUTED};font-size:12px;line-height:1.5">
+Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, shared trips and anything else we agreed to split. Anything you've already paid for isn't listed again. Put together automatically from {E_(me)}'s accounts by Claude.
+</td></tr>
+</table></div>"""
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "statement.txt").write_text("\n".join(T) + "\n")
