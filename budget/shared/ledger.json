@@ -607,6 +607,28 @@
    "share": -9.94
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-08bf7170-3e02-49ad-8cae-2489020e5297",
+   "date": "2026-11-27",
+   "what": "St. Joe'S Cafscarborough",
+   "account": "American Express Gold Ca",
+   "category": "Uncategorized",
+   "total": 42.12,
+   "kind": "joint card",
+   "share": 21.06,
+   "added": "2026-11-30T00:18:10Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-da820699-8d61-4a71-8293-6315edc424b6",
+   "date": "2026-11-28",
+   "what": "Tst* Otto Pizgorham",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": 134.19,
+   "kind": "joint card",
+   "share": 67.09,
+   "added": "2026-11-30T00:18:10Z"
+  },
+  {
    "key": "manual|costco-2026-11-29",
    "date": "2026-11-29",
    "what": "Costco Boca Raton",
@@ -619,5 +641,5 @@
    "locked": true
   }
  ],
- "updated": "2026-11-29 18:32 UTC"
+ "updated": "2026-11-30 00:18 UTC"
 }
