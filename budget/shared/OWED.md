@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$1,134.05**
+## Tucker owes Dani **$1,231.29**
 
-_Last changed 2026-11-30 00:18 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-01 00:19 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -12,7 +12,7 @@ _Last changed 2026-11-30 00:18 UTC from Dani's linked accounts. Shared items onl
 
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
-| 2026-11 | $10,503 | $5,264 | $6,983 | -$1,732 |
+| 2026-11 | $10,697 | $5,361 | $6,983 | -$1,634 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 
 ### 2026-11
@@ -20,7 +20,12 @@ _Last changed 2026-11-30 00:18 UTC from Dani's linked accounts. Shared items onl
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
 | 2026-11-29 | Costco Boca Raton (groceries, drinks and dog treats; paid by Dani, from the receipt) | household bill | $291.37 | $145.69 |
+| 2026-11-29 | Tst* Holy Donscarborough | joint card | $39.20 | $19.60 |
 | 2026-11-28 | Tst* Otto Pizgorham | joint card | $134.19 | $67.09 |
+| 2026-11-28 | Pwm Pome Downportland | joint card | $16.26 | $8.13 |
+| 2026-11-28 | Cumberland Farms 562Gorham | joint card | $32.66 | $16.33 |
+| 2026-11-28 | Tst* Luna Cafscarborough | joint card | $34.02 | $17.01 |
+| 2026-11-28 | Chick Fil A 6Baltimore | joint card | $34.51 | $17.25 |
 | 2026-11-27 | St. Joe'S Cafscarborough | joint card | $42.12 | $21.06 |
 | 2026-11-26 | Walmart Bentonville | joint card | $-19.87 | -$9.94 |
 | 2026-11-26 | Walmart Bentonville | joint card | $90.78 | $45.39 |
@@ -28,6 +33,7 @@ _Last changed 2026-11-30 00:18 UTC from Dani's linked accounts. Shared items onl
 | 2026-11-25 | Hannaford | joint card | $70.10 | $35.05 |
 | 2026-11-25 | Coffee Me Up Portland | joint card | $42.88 | $21.44 |
 | 2026-11-25 | Hudsonnews Stbaltimore | joint card | $10.58 | $5.29 |
+| 2026-11-25 | Dollar Rac Portland | joint card | $37.84 | $18.92 |
 | 2026-11-25 | Tst* Gachi Subaltimore | joint card | $9.86 | $4.93 |
 | 2026-11-25 | Trader Joe S Portland | joint card | $147.53 | $73.77 |
 | 2026-11-24 | Pet sitting (the pups) (paid by Dani, split 50/50) | trip | $500.00 | $250.00 |
