@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$1,231.29**
+## Tucker owes Dani **$4,003.36**
 
-_Last changed 2026-12-01 00:19 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-01 12:38 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -12,8 +12,15 @@ _Last changed 2026-12-01 00:19 UTC from Dani's linked accounts. Shared items onl
 
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
+| 2026-12 | $5,544 | $2,772 | $0 | $2,772 |
 | 2026-11 | $10,697 | $5,361 | $6,983 | -$1,634 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
+
+### 2026-12
+
+| Date | What | Type | Amount | Tucker's part |
+|---|---|---|---:|---:|
+| 2026-12-01 | Mortgage for December (billed on the 1st; drafts around the 6th) | household bill | $5,544.14 | $2,772.07 |
 
 ### 2026-11
 

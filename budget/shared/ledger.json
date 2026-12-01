@@ -705,7 +705,20 @@
    "kind": "household bill",
    "share": 145.69,
    "locked": true
+  },
+  {
+   "key": "mortgage|2026-12",
+   "date": "2026-12-01",
+   "what": "Mortgage for December",
+   "note": "billed on the 1st; drafts around the 6th",
+   "account": "",
+   "category": "Housing",
+   "total": 5544.14,
+   "kind": "household bill",
+   "share": 2772.07,
+   "locked": true,
+   "added": "2026-12-01T12:38:00Z"
   }
  ],
- "updated": "2026-12-01 00:19 UTC"
+ "updated": "2026-12-01 12:38 UTC"
 }
