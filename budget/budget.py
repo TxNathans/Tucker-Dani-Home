@@ -947,11 +947,12 @@ def cmd_ledger(args) -> None:
             item["note"] = "already billed on the 1st" + (f"; amount changed by ${item['share']:,.2f}" if abs(item["share"]) > 0.005 else "")
         old = have.get(item["key"])
         if old is None:
-            if item["kind"].startswith(("from ", "to ")):
-                # A payment entered by hand that the bank feed now shows: keep the bank's row only.
+            if item["kind"].startswith(("from ", "to ", "household bill")):
+                # A payment or bill entered by hand that the bank feed now shows: keep the bank's row only.
                 d = date.fromisoformat(item["date"])
                 dup = next((e for e in ledger["entries"] if e["key"].startswith("manual|") and e["kind"] == item["kind"]
-                            and abs(e["total"] - item["total"]) <= 0.01
+                            # a bill can post without its card/convenience fee, so allow a few dollars there
+                            and abs(e["total"] - item["total"]) <= (5.0 if item["kind"] == "household bill" else 0.01)
                             and abs((date.fromisoformat(e["date"]) - d).days) <= 5), None)
                 if dup:
                     ledger["entries"].remove(dup)
@@ -1090,6 +1091,8 @@ def cmd_statement(args) -> None:
         if k == "household bill":
             if x.get("category") == "Housing":
                 return "Mortgage"
+            if x.get("category") == "HOA":
+                return "HOA"
             return "Household utilities" if x.get("category") == "Utilities" else "Groceries and other household"
         if k == "joint card":
             return "Gold card charges"
@@ -1103,7 +1106,7 @@ def cmd_statement(args) -> None:
     groups: dict[str, list] = defaultdict(list)
     for x in items:
         groups[group(x)].append(x)
-    order = [f"Payments from {partner}", f"Money {me} sent {partner}", "Mortgage", "Household utilities",
+    order = [f"Payments from {partner}", f"Money {me} sent {partner}", "Mortgage", "HOA", "Household utilities",
              "Groceries and other household", "Gold card charges", "Trips and one-offs", "Other"]
     zelle = args.zelle or me
     owes_line = (f"You owe {me} {m(total)}." if total > 0.005 else
@@ -1135,7 +1138,7 @@ def cmd_statement(args) -> None:
     # HTML email: inline styles and tables only, so it looks the same in Gmail, Apple Mail and Outlook.
     E_ = H.escape
     INK, MUTED, LINE, BG, ACCENT = "#1f2933", "#6b7280", "#ece7df", "#f6f3ee", "#2f6f5e"
-    dots = {"Mortgage": "#2f6f5e", "Household utilities": "#d08c2e", "Groceries and other household": "#7a9a3a",
+    dots = {"Mortgage": "#2f6f5e", "HOA": "#4f7f8f", "Household utilities": "#d08c2e", "Groceries and other household": "#7a9a3a",
             "Gold card charges": "#b8902f", "Trips and one-offs": "#5b6fb5", "Other": "#9ca3af"}
     dot = lambda g: f"<span style='display:inline-block;width:9px;height:9px;border-radius:50%;background:{dots.get(g, '#9ca3af')};margin-right:8px'></span>"
     summary_rows = (f"<tr><td style='padding:10px 0;color:{MUTED};border-bottom:1px solid {LINE}'>{E_(left_label)}</td>"

@@ -9,7 +9,8 @@
   "i_pay_joint_card": true,
   "household_categories": [
     "Housing",
-    "Utilities"
+    "Utilities",
+    "HOA"
   ],
   "household_keywords": [],
   "not_household_keywords": [],
