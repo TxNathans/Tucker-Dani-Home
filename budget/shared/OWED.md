@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$4,598.32**
+## Tucker owes Dani **$4,785.82**
 
-_Last changed 2026-12-01 23:07 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-01 23:08 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -15,6 +15,7 @@ _Last changed 2026-12-01 23:07 UTC from Dani's linked accounts. Shared items onl
 | 2026-12 | $6,734 | $3,367 | $0 | $3,367 |
 | 2026-11 | $10,697 | $5,361 | $6,983 | -$1,634 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
+| 2026-09 | $375 | $188 | $0 | $188 |
 
 ### 2026-12
 
@@ -102,6 +103,12 @@ _Last changed 2026-12-01 23:07 UTC from Dani's linked accounts. Shared items onl
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
 | 2026-10-31 | Honeymoon + wedding (Dani paid $5,731.20); Sep-Oct household bills settled by Venmo | carried over | $5,731.20 | $2,865.60 |
+
+### 2026-09
+
+| Date | What | Type | Amount | Tucker's part |
+|---|---|---|---:|---:|
+| 2026-09-03 | Colony Preserve HOA, September ($375 dues, paid by Dani by check from her checking account (from the HOA's payment history)) | household bill | $375.00 | $187.50 |
 
 ## How this works
 
