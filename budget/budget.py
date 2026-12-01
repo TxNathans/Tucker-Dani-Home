@@ -1508,6 +1508,10 @@ def cmd_bills(args) -> None:
 # ---------------------------------------------------------------- main
 
 def main() -> None:
+    # Dates (today, the 1st of the month) follow Dani's clock, not the server's UTC clock.
+    os.environ.setdefault("TZ", "America/New_York")
+    if hasattr(__import__("time"), "tzset"):
+        __import__("time").tzset()
     p = argparse.ArgumentParser(description="Dani's budget tracker")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("setup", help="claim a SimpleFIN setup token")
