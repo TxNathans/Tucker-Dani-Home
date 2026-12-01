@@ -709,8 +709,8 @@
   {
    "key": "manual|hoa-2026-12-01",
    "date": "2026-12-01",
-   "what": "Colony Preserve HOA",
-   "note": "$805 maintenance fee plus $4.95 card fee, paid by Dani through Truist; from the receipt",
+   "what": "Colony Preserve HOA, October and November",
+   "note": "$805 in dues plus $4.95 card fee, paid by Dani through Truist on Dec 1; from the receipt",
    "account": "",
    "category": "HOA",
    "total": 809.95,
@@ -718,6 +718,19 @@
    "share": 404.98,
    "locked": true,
    "added": "2026-12-01T23:00:00Z"
+  },
+  {
+   "key": "manual|hoa-2026-12-01-dec",
+   "date": "2026-12-01",
+   "what": "Colony Preserve HOA, December",
+   "note": "$375 dues plus $4.95 card fee, paid by Dani through Truist; monthly payments now set up",
+   "account": "",
+   "category": "HOA",
+   "total": 379.95,
+   "kind": "household bill",
+   "share": 189.98,
+   "locked": true,
+   "added": "2026-12-01T23:05:00Z"
   },
   {
    "key": "mortgage|2026-12",
@@ -733,5 +746,5 @@
    "added": "2026-12-01T12:38:00Z"
   }
  ],
- "updated": "2026-12-01 22:55 UTC"
+ "updated": "2026-12-01 23:05 UTC"
 }

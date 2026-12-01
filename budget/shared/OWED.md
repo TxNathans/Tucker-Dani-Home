@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$4,408.34**
+## Tucker owes Dani **$4,598.32**
 
-_Last changed 2026-12-01 22:55 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-01 23:05 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -12,7 +12,7 @@ _Last changed 2026-12-01 22:55 UTC from Dani's linked accounts. Shared items onl
 
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
-| 2026-12 | $6,354 | $3,177 | $0 | $3,177 |
+| 2026-12 | $6,734 | $3,367 | $0 | $3,367 |
 | 2026-11 | $10,697 | $5,361 | $6,983 | -$1,634 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 
@@ -21,7 +21,8 @@ _Last changed 2026-12-01 22:55 UTC from Dani's linked accounts. Shared items onl
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
 | 2026-12-01 | Mortgage for December (billed on the 1st; drafts around the 6th) | household bill | $5,544.14 | $2,772.07 |
-| 2026-12-01 | Colony Preserve HOA ($805 maintenance fee plus $4.95 card fee, paid by Dani through Truist; from the receipt) | household bill | $809.95 | $404.98 |
+| 2026-12-01 | Colony Preserve HOA, December ($375 dues plus $4.95 card fee, paid by Dani through Truist; monthly payments now set up) | household bill | $379.95 | $189.98 |
+| 2026-12-01 | Colony Preserve HOA, October and November ($805 in dues plus $4.95 card fee, paid by Dani through Truist on Dec 1; from the receipt) | household bill | $809.95 | $404.98 |
 
 ### 2026-11
 
