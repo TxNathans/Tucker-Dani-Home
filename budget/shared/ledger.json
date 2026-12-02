@@ -697,6 +697,17 @@
    "added": "2026-11-30T00:18:10Z"
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-a65e1e82-1f15-4933-b80a-076e89287a26",
+   "date": "2026-11-29",
+   "what": "Tst* Campi 00Delray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": 10.69,
+   "kind": "joint card",
+   "share": 5.34,
+   "added": "2026-12-02T00:19:01Z"
+  },
+  {
    "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-b405d2e5-6b1c-474e-aa87-ed11d7ccc3b4",
    "date": "2026-11-29",
    "what": "Tst* Holy Donscarborough",
@@ -759,5 +770,5 @@
    "added": "2026-12-01T12:38:00Z"
   }
  ],
- "updated": "2026-12-01 23:08 UTC"
+ "updated": "2026-12-02 00:19 UTC"
 }

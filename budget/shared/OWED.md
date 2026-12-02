@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$4,785.82**
+## Tucker owes Dani **$4,791.16**
 
-_Last changed 2026-12-01 23:08 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-02 00:19 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -13,7 +13,7 @@ _Last changed 2026-12-01 23:08 UTC from Dani's linked accounts. Shared items onl
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
 | 2026-12 | $6,734 | $3,367 | $0 | $3,367 |
-| 2026-11 | $10,697 | $5,361 | $6,983 | -$1,634 |
+| 2026-11 | $10,708 | $5,366 | $6,983 | -$1,629 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 | 2026-09 | $375 | $188 | $0 | $188 |
 
@@ -31,6 +31,7 @@ _Last changed 2026-12-01 23:08 UTC from Dani's linked accounts. Shared items onl
 |---|---|---|---:|---:|
 | 2026-11-29 | Costco Boca Raton (groceries, drinks and dog treats; paid by Dani, from the receipt) | household bill | $291.37 | $145.69 |
 | 2026-11-29 | Tst* Holy Donscarborough | joint card | $39.20 | $19.60 |
+| 2026-11-29 | Tst* Campi 00Delray Beach | joint card | $10.69 | $5.34 |
 | 2026-11-28 | Tst* Otto Pizgorham | joint card | $134.19 | $67.09 |
 | 2026-11-28 | Pwm Pome Downportland | joint card | $16.26 | $8.13 |
 | 2026-11-28 | Cumberland Farms 562Gorham | joint card | $32.66 | $16.33 |
