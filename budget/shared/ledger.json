@@ -768,7 +768,18 @@
    "share": 2772.07,
    "locked": true,
    "added": "2026-12-01T12:38:00Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-c3c589da-0b06-46b6-bee0-73ed3f69482d",
+   "date": "2026-12-02",
+   "what": "The Boys Farmdelray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Groceries",
+   "total": 23.91,
+   "kind": "joint card",
+   "share": 11.96,
+   "added": "2026-12-04T00:19:11Z"
   }
  ],
- "updated": "2026-12-02 00:19 UTC"
+ "updated": "2026-12-04 00:19 UTC"
 }
