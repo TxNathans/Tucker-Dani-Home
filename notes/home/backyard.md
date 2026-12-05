@@ -17,17 +17,22 @@ Photos (Dec 5, 2026): `backyard/2026-12-05-lawn-and-hedge.jpg`, `backyard/2026-1
 - Wood pergola with two ceiling fans over the concrete slab. Black drain or downspout pipe sits on the surface along the slab edge.
 
 ## Options considered (Dec 2026)
-| Option | Rough cost | Notes |
-|---|---|---|
-| Quick fix | $1.5k-4k | Trim mango canopy, French drain, mulch under mango, sod only the sunny strip |
-| Artificial turf + pavers | $15k-30k | Turf ~900 sq ft ($9k-15k) on a rock base fixes the mud. Pavers over the slab optional ($5k-10k) |
-| Fiberglass ("drop-in") pool | $60k-95k all-in | 10x20 to 12x26 shell, parallel to the house, off the slab. Crane over house likely |
-| Concrete (gunite) pool | $75k-120k all-in | Custom shape to fit the lot. 3-5 month build |
-| Container pool | $45k-75k all-in | 8 ft wide, 20 ft long. Narrow |
+Comparison page with every option drawn into our yard photo: https://claude.ai/artifact/TwfJGL3SektrmtM4gsAVXp (private to Tucker until shared). Same images are in `backyard/renders/`.
 
-All-in pool numbers include barrier, decking, heater, permits, crane, electrical and mango removal. Running cost about $150-300/month.
+Measured from the photo: lawn strip is about 14-16 ft from the patio edge (black pipe) to the hedge, about 45 ft long. HOA has said it will allow a pool (Tucker, Dec 5, 2026).
 
-HOA has said it will allow a pool (Tucker, Dec 5, 2026). Still need: written HOA architectural approval, the plat or survey to check easements (zero-lot-line lots usually have a maintenance easement along the neighbor's wall), and county setbacks.
+| Option | Real example | All-in | Build | Fit |
+|---|---|---|---|---|
+| **Fiberglass 10x20 (our pick)** | Latham Milan 10.20, 4'10" deep | $60k-85k | 2-4 weeks on site | Fits with room to spare |
+| Fiberglass plunge 8x14 | Latham Milan 8.14, 4' deep, ~1,200 gal | $50k-70k | 2-3 weeks | Fits easily |
+| Fiberglass plunge 10x16 | Latham Milan 10.16, 4' deep, ~2,450 gal | $55k-75k | 2-3 weeks | Fits easily |
+| Fiberglass 12x26 | Latham Axiom 12 | $75k-100k | 3-4 weeks | Tight, hedge cut back ~2 ft |
+| Gunite 12x24 with sun shelf | Local builder, pebble finish | $80k-120k | 3-5 months | Tight, shape adjustable |
+| Gunite spool 8x14 + raised spa | Local builder | $65k-95k | 3-4 months | Fits |
+| Container 8x20, 2 ft above grade | Ecopool ($32,880 base), Trek (mid-$40k) | $50k-75k | 4-6 weeks build | Fits, crane needed |
+| Artificial turf (no pool) | ~900 sq ft on rock base + paver strip | $12k-20k | 2-4 days | Fixes the mud |
+
+All-in includes pavers tied into the slab, safety barrier (door alarms; a screen enclosure is $15k-25k more), electrical, permit, crane ($3k-6k) and dewatering ($1.5k-4k, water table is 2-5 ft down). Running cost about $150-300/month. For fiberglass, get a shell rated for high water tables with a hydrostatic relief valve.
 
 ## Next steps
 - [ ] Measure: back yard width (wall to wall) and depth from the slab edge to the back fence.
