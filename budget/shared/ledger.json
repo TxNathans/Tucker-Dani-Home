@@ -731,32 +731,6 @@
    "locked": true
   },
   {
-   "key": "manual|hoa-2026-12-01",
-   "date": "2026-12-01",
-   "what": "Colony Preserve HOA, October and November",
-   "note": "$750 October and November dues, $25 late fee, $30 gate access decals, $4.95 card fee; all split; paid by Dani through Truist on Dec 1",
-   "account": "",
-   "category": "HOA",
-   "total": 809.95,
-   "kind": "household bill",
-   "share": 404.98,
-   "locked": true,
-   "added": "2026-12-01T23:00:00Z"
-  },
-  {
-   "key": "manual|hoa-2026-12-01-dec",
-   "date": "2026-12-01",
-   "what": "Colony Preserve HOA, December",
-   "note": "$375 dues plus $4.95 card fee, paid by Dani through Truist; monthly payments now set up",
-   "account": "",
-   "category": "HOA",
-   "total": 379.95,
-   "kind": "household bill",
-   "share": 189.98,
-   "locked": true,
-   "added": "2026-12-01T23:05:00Z"
-  },
-  {
    "key": "mortgage|2026-12",
    "date": "2026-12-01",
    "what": "Mortgage for December",
@@ -801,6 +775,30 @@
    "kind": "joint card",
    "share": 26.85,
    "added": "2026-12-07T00:18:20Z"
+  },
+  {
+   "key": "ACT-b49f3522-067d-460d-968c-754f097a6c87|TRN-0a391d8f-b433-4d9c-8167-144c36218ac5",
+   "date": "2026-12-02",
+   "what": "Colony Preserve HOA, December",
+   "account": "Adv Plus Banking- 8014 (",
+   "category": "HOA",
+   "total": 379.95,
+   "kind": "household bill",
+   "share": 189.97,
+   "added": "2026-12-01T23:05:00Z",
+   "note": "$375 dues plus $4.95 card fee, paid by Dani through Truist; monthly payments now set up"
+  },
+  {
+   "key": "ACT-b49f3522-067d-460d-968c-754f097a6c87|TRN-8aeab14e-ae67-4ca7-9c13-b00b2a2b7585",
+   "date": "2026-12-02",
+   "what": "Colony Preserve HOA, October and November",
+   "account": "Adv Plus Banking- 8014 (",
+   "category": "HOA",
+   "total": 809.95,
+   "kind": "household bill",
+   "share": 404.98,
+   "added": "2026-12-01T23:00:00Z",
+   "note": "$750 October and November dues, $25 late fee, $30 gate access decals, $4.95 card fee; all split; paid by Dani through Truist on Dec 1"
   },
   {
    "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-7ed55be6-3311-4195-8aff-429e7403808b",
@@ -860,5 +858,5 @@
    "added": "2026-12-07T16:32:30Z"
   }
  ],
- "updated": "2026-12-07 16:41 UTC"
+ "updated": "2026-12-07 16:46 UTC"
 }

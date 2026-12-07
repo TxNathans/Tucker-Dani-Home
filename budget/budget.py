@@ -980,6 +980,8 @@ def cmd_ledger(args) -> None:
                     ledger["entries"].remove(dup)
                     if dup.get("added"):
                         item["added"] = dup["added"]  # same payment, so it stays in the statement it was first in
+                    # keep the description and note typed in by hand; they say more than the bank's text
+                    item["what"], item["note"] = dup["what"], dup.get("note", item.get("note", ""))
                     have.pop(dup["key"], None)
                     changed = True
                     print(f"  Bank now shows the {dup['date']} payment entered by hand (${dup['total']:,.2f}); using the bank's row instead.")

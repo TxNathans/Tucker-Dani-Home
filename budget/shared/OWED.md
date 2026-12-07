@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$5,406.22**
+## Tucker owes Dani **$5,406.21**
 
-_Last changed 2026-12-07 16:41 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-07 16:46 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -26,12 +26,12 @@ _Last changed 2026-12-07 16:41 UTC from Dani's linked accounts. Shared items onl
 | 2026-12-04 | Dunkin Beach | joint card | $4.25 | $2.12 |
 | 2026-12-03 | Sprouts Farmedelray Beach | joint card | $24.62 | $12.31 |
 | 2026-12-03 | Pho Vn 00-080Boynton Beach | joint card | $48.43 | $24.21 |
+| 2026-12-02 | Colony Preserve HOA, October and November ($750 October and November dues, $25 late fee, $30 gate access decals, $4.95 card fee; all split; paid by Dani through Truist on Dec 1) | household bill | $809.95 | $404.98 |
+| 2026-12-02 | Colony Preserve HOA, December ($375 dues plus $4.95 card fee, paid by Dani through Truist; monthly payments now set up) | household bill | $379.95 | $189.97 |
 | 2026-12-02 | Hobby Lobby Boca Raton | joint card | $53.70 | $26.85 |
 | 2026-12-02 | The Boys Farmdelray Beach | joint card | $23.91 | $11.96 |
 | 2026-12-02 | Walgreens Boynton Beach | joint card | $36.75 | $18.38 |
 | 2026-12-01 | Mortgage for December (billed on the 1st; drafts around the 6th) | household bill | $5,544.14 | $2,772.07 |
-| 2026-12-01 | Colony Preserve HOA, December ($375 dues plus $4.95 card fee, paid by Dani through Truist; monthly payments now set up) | household bill | $379.95 | $189.98 |
-| 2026-12-01 | Colony Preserve HOA, October and November ($750 October and November dues, $25 late fee, $30 gate access decals, $4.95 card fee; all split; paid by Dani through Truist on Dec 1) | household bill | $809.95 | $404.98 |
 
 ### 2026-11
 
