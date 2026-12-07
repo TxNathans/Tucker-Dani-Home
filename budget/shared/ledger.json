@@ -845,7 +845,20 @@
    "kind": "joint card",
    "share": 19.23,
    "added": "2026-12-07T00:18:20Z"
+  },
+  {
+   "key": "manual|heat-tickets-2026-12-06",
+   "date": "2026-12-06",
+   "what": "Miami Heat tickets for the family",
+   "note": "paid by Dani; split 50/50",
+   "account": "",
+   "category": "Entertainment",
+   "total": 1000.0,
+   "kind": "trip",
+   "share": 500.0,
+   "locked": true,
+   "added": "2026-12-07T16:32:30Z"
   }
  ],
- "updated": "2026-12-07 00:18 UTC"
+ "updated": "2026-12-07 16:32 UTC"
 }
