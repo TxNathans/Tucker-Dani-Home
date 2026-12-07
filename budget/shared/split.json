@@ -41,8 +41,8 @@
   "mortgage_upfront": true,
   "partner_insurance": {
     "start": "2027-01-01",
-    "per_check": 118.0,
-    "what": "Health insurance on Dani's Stryker plan",
-    "note": "the extra cost of adding you: Dani's health deduction went from $35 to $153 per paycheck"
+    "per_month": 236.0,
+    "what": "Health insurance",
+    "note": "fixed monthly cost of having you on Dani's Stryker plan ($118 per paycheck, twice a month)"
   }
 }

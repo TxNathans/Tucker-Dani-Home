@@ -931,36 +931,25 @@ def bill_mortgage_upfront(ledger: dict, cfg: dict, today: date):
     return e
 
 
-def paycheck_dates(start: date, today: date):
-    """Semi-monthly pay dates (the 15th and the last day of each month) from start through today."""
-    y, mo = start.year, start.month
-    while True:
-        last = (date(y + mo // 12, mo % 12 + 1, 1) - timedelta(days=1))
-        for d in (date(y, mo, 15), last):
-            if start <= d <= today:
-                yield d
-        if last >= today:
-            return
-        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
-
-
 def bill_partner_insurance(ledger: dict, cfg: dict, today: date) -> list:
-    """Add the partner's cost of being on my work health plan, one entry per paycheck."""
+    """Bill the partner a fixed monthly amount for being on my work health plan, on the 1st of each month."""
     ins = cfg.get("partner_insurance")
     if not ins:
         return []
     have = {e["key"] for e in ledger["entries"]}
+    start = date.fromisoformat(ins["start"])
+    y, mo = start.year, start.month
     out = []
-    for d in paycheck_dates(date.fromisoformat(ins["start"]), today):
-        key = f"insurance|{d.isoformat()}"
-        if key in have:
-            continue
-        amt = float(ins["per_check"])
-        e = {"key": key, "date": d.isoformat(), "what": ins.get("what", "Health insurance"), "note": ins.get("note", ""),
-             "account": "", "category": "Insurance", "total": amt, "kind": "insurance", "share": amt, "locked": True,
-             "added": now_stamp()}
-        ledger["entries"].append(e)
-        out.append(e)
+    while date(y, mo, 1) <= today:
+        ym = f"{y}-{mo:02d}"
+        if f"insurance|{ym}" not in have:
+            amt = float(ins["per_month"])
+            e = {"key": f"insurance|{ym}", "date": f"{ym}-01", "what": f"{ins.get('what', 'Health insurance')}, {date(y, mo, 1).strftime('%B')}",
+                 "note": ins.get("note", ""), "account": "", "category": "Insurance", "total": amt, "kind": "insurance",
+                 "share": amt, "locked": True, "added": now_stamp()}
+            ledger["entries"].append(e)
+            out.append(e)
+        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
     return out
 
 
@@ -1171,7 +1160,7 @@ def cmd_statement(args) -> None:
             if x.get("note"):
                 T.append(f"          {x['note']}")
     T += ["", "Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, "
-          "shared trips and anything else we agreed to split. Health insurance is the extra cost of having you on Dani's plan, billed each paycheck. Anything you've already paid for isn't listed again.",
+          "shared trips and anything else we agreed to split. Health insurance is the extra cost of having you on Dani's plan, a fixed amount billed on the 1st. Anything you've already paid for isn't listed again.",
           f"This email was put together automatically from {me}'s accounts by Claude."]
     # HTML email: inline styles and tables only, so it looks the same in Gmail, Apple Mail and Outlook.
     E_ = H.escape
@@ -1231,7 +1220,7 @@ def cmd_statement(args) -> None:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{sections}</table>
 </td></tr>
 <tr><td style="padding:18px 26px 26px;color:{MUTED};font-size:12px;line-height:1.5">
-Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, shared trips and anything else we agreed to split. Health insurance is the extra cost of having you on Dani's plan, billed each paycheck. Anything you've already paid for isn't listed again. Put together automatically from {E_(me)}'s accounts by Claude.
+Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, shared trips and anything else we agreed to split. Health insurance is the extra cost of having you on Dani's plan, a fixed amount billed on the 1st. Anything you've already paid for isn't listed again. Put together automatically from {E_(me)}'s accounts by Claude.
 </td></tr>
 </table></div>"""
     out = Path(args.out_dir)
