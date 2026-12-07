@@ -2,7 +2,7 @@
 
 ## Tucker owes Dani **$5,406.21**
 
-_Last changed 2026-12-07 16:46 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-07 16:47 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -21,7 +21,7 @@ _Last changed 2026-12-07 16:46 UTC from Dani's linked accounts. Shared items onl
 
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
-| 2026-12-06 | Miami Heat tickets for the family (paid by Dani; split 50/50) | trip | $1,000.00 | $500.00 |
+| 2026-12-06 | Miami Heat tickets for the family (paid by Dani on her personal Visa; split 50/50) | trip | $1,000.00 | $500.00 |
 | 2026-12-05 | Tst* Vinny'S Boca Raton | joint card | $38.45 | $19.23 |
 | 2026-12-04 | Dunkin Beach | joint card | $4.25 | $2.12 |
 | 2026-12-03 | Sprouts Farmedelray Beach | joint card | $24.62 | $12.31 |
