@@ -38,5 +38,11 @@
   "card_autopay_keywords": [
     "boynton beach ut"
   ],
-  "mortgage_upfront": true
+  "mortgage_upfront": true,
+  "partner_insurance": {
+    "start": "2026-11-30",
+    "per_check": 118.0,
+    "what": "Health insurance on Dani's Stryker plan",
+    "note": "the extra cost of adding you: Dani's health deduction went from $35 to $153 per paycheck"
+  }
 }

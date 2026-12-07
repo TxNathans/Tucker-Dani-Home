@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$5,406.22**
+## Tucker owes Dani **$5,524.22**
 
-_Last changed 2026-12-07 16:32 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-07 16:37 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -13,7 +13,7 @@ _Last changed 2026-12-07 16:32 UTC from Dani's linked accounts. Shared items onl
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
 | 2026-12 | $7,964 | $3,982 | $0 | $3,982 |
-| 2026-11 | $10,708 | $5,366 | $6,983 | -$1,629 |
+| 2026-11 | $10,826 | $5,484 | $6,983 | -$1,511 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 | 2026-09 | $375 | $188 | $0 | $188 |
 
@@ -37,6 +37,7 @@ _Last changed 2026-12-07 16:32 UTC from Dani's linked accounts. Shared items onl
 
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
+| 2026-11-30 | Health insurance on Dani's Stryker plan (the extra cost of adding you: Dani's health deduction went from $35 to $153 per paycheck) | insurance | $118.00 | $118.00 |
 | 2026-11-29 | Costco Boca Raton (groceries, drinks and dog treats; paid by Dani, from the receipt) | household bill | $291.37 | $145.69 |
 | 2026-11-29 | Tst* Holy Donscarborough | joint card | $39.20 | $19.60 |
 | 2026-11-29 | Tst* Campi 00Delray Beach | joint card | $10.69 | $5.34 |

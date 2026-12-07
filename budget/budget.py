@@ -931,6 +931,39 @@ def bill_mortgage_upfront(ledger: dict, cfg: dict, today: date):
     return e
 
 
+def paycheck_dates(start: date, today: date):
+    """Semi-monthly pay dates (the 15th and the last day of each month) from start through today."""
+    y, mo = start.year, start.month
+    while True:
+        last = (date(y + mo // 12, mo % 12 + 1, 1) - timedelta(days=1))
+        for d in (date(y, mo, 15), last):
+            if start <= d <= today:
+                yield d
+        if last >= today:
+            return
+        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
+
+
+def bill_partner_insurance(ledger: dict, cfg: dict, today: date) -> list:
+    """Add the partner's cost of being on my work health plan, one entry per paycheck."""
+    ins = cfg.get("partner_insurance")
+    if not ins:
+        return []
+    have = {e["key"] for e in ledger["entries"]}
+    out = []
+    for d in paycheck_dates(date.fromisoformat(ins["start"]), today):
+        key = f"insurance|{d.isoformat()}"
+        if key in have:
+            continue
+        amt = float(ins["per_check"])
+        e = {"key": key, "date": d.isoformat(), "what": ins.get("what", "Health insurance"), "note": ins.get("note", ""),
+             "account": "", "category": "Insurance", "total": amt, "kind": "insurance", "share": amt, "locked": True,
+             "added": now_stamp()}
+        ledger["entries"].append(e)
+        out.append(e)
+    return out
+
+
 def cmd_ledger(args) -> None:
     """Add new shared items to the running ledger in budget/shared and rewrite OWED.md."""
     con = db()
@@ -973,6 +1006,9 @@ def cmd_ledger(args) -> None:
         if e:
             have[e["key"]] = e
             added.append(e)
+    for e in bill_partner_insurance(ledger, cfg, date.today()):
+        have[e["key"]] = e
+        added.append(e)
     ledger["entries"].sort(key=lambda e: (e["date"], e["key"]))
     # Only touch the files when something changed, so a quiet day makes no commit.
     if added or changed or not LEDGER_MD.exists():
@@ -997,7 +1033,7 @@ def cmd_ledger(args) -> None:
     months = sorted({e["date"][:7] for e in E}, reverse=True)
     for m in months:
         es = [e for e in E if e["date"][:7] == m]
-        costs = sum(e["total"] for e in es if e["kind"] in ("household bill", "joint card", "trip", "carried over"))
+        costs = sum(e["total"] for e in es if e["kind"] in ("household bill", "joint card", "trip", "carried over", "insurance"))
         owed = sum(e["share"] for e in es if e["share"] > 0 and not e["kind"].startswith("to "))
         paid = -sum(e["share"] for e in es if e["kind"].startswith("from "))
         L.append(f"| {m} | {money(costs)} | {money(owed)} | {money(paid)} | {money(sum(e['share'] for e in es))} |")
@@ -1096,6 +1132,8 @@ def cmd_statement(args) -> None:
             return "Household utilities" if x.get("category") == "Utilities" else "Groceries and other household"
         if k == "joint card":
             return "Gold card charges"
+        if k == "insurance":
+            return "Health insurance"
         if k in ("trip", "carried over"):
             return "Trips and one-offs"
         if k.startswith("from "):
@@ -1106,7 +1144,7 @@ def cmd_statement(args) -> None:
     groups: dict[str, list] = defaultdict(list)
     for x in items:
         groups[group(x)].append(x)
-    order = [f"Payments from {partner}", f"Money {me} sent {partner}", "Mortgage", "HOA", "Household utilities",
+    order = [f"Payments from {partner}", f"Money {me} sent {partner}", "Mortgage", "HOA", "Health insurance", "Household utilities",
              "Groceries and other household", "Gold card charges", "Trips and one-offs", "Other"]
     zelle = args.zelle or me
     owes_line = (f"You owe {me} {m(total)}." if total > 0.005 else
@@ -1129,16 +1167,16 @@ def cmd_statement(args) -> None:
         if groups.get(g):
             T += ["", f"{g}:"]
         for x in groups.get(g, []):
-            T.append(f"  {day(x['date']):6}  {nice_name(x['what'])[:40]:40}  {m(x['total']):>10}  your half {m(x['share'])}")
+            T.append(f"  {day(x['date']):6}  {nice_name(x['what'])[:40]:40}  {m(x['total']):>10}  {'your part' if x['kind'] == 'insurance' else 'your half'} {m(x['share'])}")
             if x.get("note"):
                 T.append(f"          {x['note']}")
     T += ["", "Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, "
-          "shared trips and anything else we agreed to split. Anything you've already paid for isn't listed again.",
+          "shared trips and anything else we agreed to split. Health insurance is the extra cost of having you on Dani's plan, billed each paycheck. Anything you've already paid for isn't listed again.",
           f"This email was put together automatically from {me}'s accounts by Claude."]
     # HTML email: inline styles and tables only, so it looks the same in Gmail, Apple Mail and Outlook.
     E_ = H.escape
     INK, MUTED, LINE, BG, ACCENT = "#1f2933", "#6b7280", "#ece7df", "#f6f3ee", "#2f6f5e"
-    dots = {"Mortgage": "#2f6f5e", "HOA": "#4f7f8f", "Household utilities": "#d08c2e", "Groceries and other household": "#7a9a3a",
+    dots = {"Mortgage": "#2f6f5e", "HOA": "#4f7f8f", "Health insurance": "#b5566b", "Household utilities": "#d08c2e", "Groceries and other household": "#7a9a3a",
             "Gold card charges": "#b8902f", "Trips and one-offs": "#5b6fb5", "Other": "#9ca3af"}
     dot = lambda g: f"<span style='display:inline-block;width:9px;height:9px;border-radius:50%;background:{dots.get(g, '#9ca3af')};margin-right:8px'></span>"
     summary_rows = (f"<tr><td style='padding:10px 0;color:{MUTED};border-bottom:1px solid {LINE}'>{E_(left_label)}</td>"
@@ -1189,11 +1227,11 @@ def cmd_statement(args) -> None:
 </td></tr>
 <tr><td style="padding:18px 26px 8px">
 <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:700">Everything {E_(since)}</div>
-<div style="font-size:13px;color:{MUTED};margin-top:4px">The amount on the right is your half.</div>
+<div style="font-size:13px;color:{MUTED};margin-top:4px">The amount on the right is your half (for health insurance, your part).</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{sections}</table>
 </td></tr>
 <tr><td style="padding:18px 26px 26px;color:{MUTED};font-size:12px;line-height:1.5">
-Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, shared trips and anything else we agreed to split. Anything you've already paid for isn't listed again. Put together automatically from {E_(me)}'s accounts by Claude.
+Shared costs are split 50/50: the mortgage (billed on the 1st for that month), utilities, every Gold card charge, shared trips and anything else we agreed to split. Health insurance is the extra cost of having you on Dani's plan, billed each paycheck. Anything you've already paid for isn't listed again. Put together automatically from {E_(me)}'s accounts by Claude.
 </td></tr>
 </table></div>"""
     out = Path(args.out_dir)
