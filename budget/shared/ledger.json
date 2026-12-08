@@ -834,6 +834,39 @@
    "added": "2026-12-07T00:18:20Z"
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-7810194c-45e5-41ea-8e39-9e2dee7b673b",
+   "date": "2026-12-04",
+   "what": "Amex Dunkin' Credit",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": -4.25,
+   "kind": "joint card",
+   "share": -2.12,
+   "added": "2026-12-08T00:18:04Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-0632999c-62ca-46b1-9c04-65a8165fb590",
+   "date": "2026-12-05",
+   "what": "Wholefds Boy Boynton Beach",
+   "account": "American Express Gold Ca",
+   "category": "Groceries",
+   "total": 97.09,
+   "kind": "joint card",
+   "share": 48.55,
+   "added": "2026-12-08T00:18:04Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-6877f5f0-295b-4136-94f3-d36829e6b35d",
+   "date": "2026-12-05",
+   "what": "Tst* Maman - Delray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": 49.25,
+   "kind": "joint card",
+   "share": 24.62,
+   "added": "2026-12-08T00:18:04Z"
+  },
+  {
    "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-a40fa395-14a4-46ee-8736-76532cb45c11",
    "date": "2026-12-05",
    "what": "Tst* Vinny'S Boca Raton",
@@ -858,5 +891,5 @@
    "added": "2026-12-07T16:32:30Z"
   }
  ],
- "updated": "2026-12-07 16:47 UTC"
+ "updated": "2026-12-08 00:18 UTC"
 }
