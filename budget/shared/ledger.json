@@ -878,6 +878,17 @@
    "added": "2026-12-07T00:18:20Z"
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-f75a5a2e-6796-4915-b0c9-5323699cfffa",
+   "date": "2026-12-06",
+   "what": "Tst* Subcultudelray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": 19.11,
+   "kind": "joint card",
+   "share": 9.55,
+   "added": "2026-12-09T00:17:53Z"
+  },
+  {
    "key": "manual|heat-tickets-2026-12-06",
    "date": "2026-12-06",
    "what": "Miami Heat tickets for the family",
@@ -889,7 +900,29 @@
    "share": 500.0,
    "locked": true,
    "added": "2026-12-07T16:32:30Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-1b8988ea-5998-415a-b92a-d650cd633585",
+   "date": "2026-12-07",
+   "what": "Tst* Pura Viddelray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": 64.54,
+   "kind": "joint card",
+   "share": 32.27,
+   "added": "2026-12-09T00:17:53Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-3d1f947e-f113-4534-9ed3-3c6f1de5446c",
+   "date": "2026-12-07",
+   "what": "The Boys Farmdelray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Groceries",
+   "total": 82.22,
+   "kind": "joint card",
+   "share": 41.11,
+   "added": "2026-12-09T00:17:53Z"
   }
  ],
- "updated": "2026-12-08 00:18 UTC"
+ "updated": "2026-12-09 00:17 UTC"
 }
