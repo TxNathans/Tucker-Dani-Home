@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$1,546.77**
+## Tucker owes Dani **$1,647.93**
 
-_Last changed 2026-12-10 11:49 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-10 11:50 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -12,7 +12,7 @@ _Last changed 2026-12-10 11:49 UTC from Dani's linked accounts. Shared items onl
 
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
-| 2026-12 | $13,797 | $4,141 | $4,004 | $123 |
+| 2026-12 | $14,000 | $4,242 | $4,004 | $224 |
 | 2026-11 | $10,708 | $5,366 | $6,983 | -$1,629 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 | 2026-09 | $375 | $188 | $0 | $188 |
@@ -22,6 +22,7 @@ _Last changed 2026-12-10 11:49 UTC from Dani's linked accounts. Shared items onl
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
 | 2026-12-09 | Zelle from Tucker for "bills" (from Dani's Bank of America text; the bank feed hasn't shown it yet) | from Tucker | $4,004.00 | -$4,004.00 |
+| 2026-12-09 | Joseph's Classic Market, Christmas Eve catering (penne vodka, chicken marsala and chicken parm trays for Dec 24; paid by Dani) | household bill | $202.32 | $101.16 |
 | 2026-12-07 | Colony Preserve HOA late fee waived (the HOA removed the $25 late fee from the Oct-Nov payment; credit on the HOA account) | household bill | $-25.00 | -$12.50 |
 | 2026-12-07 | Cmg Mortgage Inc (already billed on the 1st) | household bill | $5,544.14 |  |
 | 2026-12-07 | Tst* Living Goakland Park | joint card | $6.15 | $3.08 |
