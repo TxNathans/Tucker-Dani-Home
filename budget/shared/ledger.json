@@ -945,7 +945,20 @@
    "share": 0.0,
    "note": "already billed on the 1st",
    "added": "2026-12-10T00:18:12Z"
+  },
+  {
+   "key": "manual|tucker-zelle-2026-12-09",
+   "date": "2026-12-09",
+   "what": "Zelle from Tucker for \"bills\"",
+   "note": "from Dani's Bank of America text; the bank feed hasn't shown it yet",
+   "account": "",
+   "category": "Transfer",
+   "total": 4004.0,
+   "kind": "from Tucker",
+   "share": -4004.0,
+   "locked": true,
+   "added": "2026-12-10T11:48:30Z"
   }
  ],
- "updated": "2026-12-10 00:18 UTC"
+ "updated": "2026-12-10 11:48 UTC"
 }
