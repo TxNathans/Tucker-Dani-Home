@@ -960,19 +960,6 @@
    "added": "2026-12-10T11:49:23Z"
   },
   {
-   "key": "manual|josephs-catering-2026-12-09",
-   "date": "2026-12-09",
-   "what": "Joseph's Classic Market, Christmas Eve catering",
-   "note": "penne vodka, chicken marsala and chicken parm trays for Dec 24; paid by Dani",
-   "account": "",
-   "category": "Groceries",
-   "total": 202.32,
-   "kind": "household bill",
-   "share": 101.16,
-   "locked": true,
-   "added": "2026-12-10T11:50:05Z"
-  },
-  {
    "key": "manual|tucker-zelle-2026-12-09",
    "date": "2026-12-09",
    "what": "Zelle from Tucker for \"bills\"",
