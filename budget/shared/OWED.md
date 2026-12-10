@@ -1,8 +1,8 @@
 # What Tucker owes Dani
 
-## Tucker owes Dani **$5,560.19**
+## Tucker owes Dani **$5,563.27**
 
-_Last changed 2026-12-09 00:17 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
+_Last changed 2026-12-10 00:18 UTC from Dani's linked accounts. Shared items only; nothing personal is listed here._
 
 ### Needs a look
 
@@ -12,7 +12,7 @@ _Last changed 2026-12-09 00:17 UTC from Dani's linked accounts. Shared items onl
 
 | Month | Shared costs Dani paid | Tucker's share | Tucker paid | Added to balance |
 |---|---:|---:|---:|---:|
-| 2026-12 | $8,272 | $4,138 | $0 | $4,136 |
+| 2026-12 | $13,822 | $4,141 | $0 | $4,139 |
 | 2026-11 | $10,708 | $5,366 | $6,983 | -$1,629 |
 | 2026-10 | $5,731 | $2,866 | $0 | $2,866 |
 | 2026-09 | $375 | $188 | $0 | $188 |
@@ -21,6 +21,8 @@ _Last changed 2026-12-09 00:17 UTC from Dani's linked accounts. Shared items onl
 
 | Date | What | Type | Amount | Tucker's part |
 |---|---|---|---:|---:|
+| 2026-12-07 | Cmg Mortgage Inc (already billed on the 1st) | household bill | $5,544.14 |  |
+| 2026-12-07 | Tst* Living Goakland Park | joint card | $6.15 | $3.08 |
 | 2026-12-07 | The Boys Farmdelray Beach | joint card | $82.22 | $41.11 |
 | 2026-12-07 | Tst* Pura Viddelray Beach | joint card | $64.54 | $32.27 |
 | 2026-12-06 | Miami Heat tickets for the family (paid by Dani on her personal Visa; split 50/50) | trip | $1,000.00 | $500.00 |

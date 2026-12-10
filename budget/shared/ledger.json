@@ -922,7 +922,30 @@
    "kind": "joint card",
    "share": 41.11,
    "added": "2026-12-09T00:17:53Z"
+  },
+  {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-ac441d2d-d9e4-4fb0-9f7f-ad1640f401d4",
+   "date": "2026-12-07",
+   "what": "Tst* Living Goakland Park",
+   "account": "American Express Gold Ca",
+   "category": "Dining & Coffee",
+   "total": 6.15,
+   "kind": "joint card",
+   "share": 3.08,
+   "added": "2026-12-10T00:18:12Z"
+  },
+  {
+   "key": "ACT-b49f3522-067d-460d-968c-754f097a6c87|TRN-0220b2a2-758c-480d-bae6-5457dc2aa93b",
+   "date": "2026-12-07",
+   "what": "Cmg Mortgage Inc",
+   "account": "Adv Plus Banking- 8014 (",
+   "category": "Housing",
+   "total": 5544.14,
+   "kind": "household bill",
+   "share": 0.0,
+   "note": "already billed on the 1st",
+   "added": "2026-12-10T00:18:12Z"
   }
  ],
- "updated": "2026-12-09 00:17 UTC"
+ "updated": "2026-12-10 00:18 UTC"
 }
