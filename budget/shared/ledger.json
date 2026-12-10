@@ -947,6 +947,19 @@
    "added": "2026-12-10T00:18:12Z"
   },
   {
+   "key": "manual|hoa-latefee-waived-2026-12-07",
+   "date": "2026-12-07",
+   "what": "Colony Preserve HOA late fee waived",
+   "note": "the HOA removed the $25 late fee from the Oct-Nov payment; credit on the HOA account",
+   "account": "",
+   "category": "HOA",
+   "total": -25.0,
+   "kind": "household bill",
+   "share": -12.5,
+   "locked": true,
+   "added": "2026-12-10T11:49:23Z"
+  },
+  {
    "key": "manual|tucker-zelle-2026-12-09",
    "date": "2026-12-09",
    "what": "Zelle from Tucker for \"bills\"",
@@ -960,5 +973,5 @@
    "added": "2026-12-10T11:48:30Z"
   }
  ],
- "updated": "2026-12-10 11:48 UTC"
+ "updated": "2026-12-10 11:49 UTC"
 }
