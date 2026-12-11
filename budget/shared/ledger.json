@@ -960,6 +960,17 @@
    "added": "2026-12-10T11:49:23Z"
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-5e31ef28-c0b3-447e-ab2e-64ae43c829eb",
+   "date": "2026-12-09",
+   "what": "The Boys Farmdelray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Uncategorized",
+   "total": 51.01,
+   "kind": "joint card",
+   "share": 25.5,
+   "added": "2026-12-11T00:18:20Z"
+  },
+  {
    "key": "manual|tucker-zelle-2026-12-09",
    "date": "2026-12-09",
    "what": "Zelle from Tucker for \"bills\"",
@@ -973,5 +984,5 @@
    "added": "2026-12-10T11:48:30Z"
   }
  ],
- "updated": "2026-12-10 11:50 UTC"
+ "updated": "2026-12-11 00:18 UTC"
 }
