@@ -960,6 +960,17 @@
    "added": "2026-12-10T11:49:23Z"
   },
   {
+   "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-3a82f126-0f54-4801-865c-ec609e352945",
+   "date": "2026-12-09",
+   "what": "Sprouts Farmedelray Beach",
+   "account": "American Express Gold Ca",
+   "category": "Groceries",
+   "total": 21.4,
+   "kind": "joint card",
+   "share": 10.7,
+   "added": "2026-12-12T00:18:10Z"
+  },
+  {
    "key": "ACT-2360f4c0-0d29-41d8-8f6c-3f824669d269|TRN-5e31ef28-c0b3-447e-ab2e-64ae43c829eb",
    "date": "2026-12-09",
    "what": "The Boys Farmdelray Beach",
@@ -971,18 +982,17 @@
    "added": "2026-12-11T00:18:20Z"
   },
   {
-   "key": "manual|tucker-zelle-2026-12-09",
+   "key": "ACT-b49f3522-067d-460d-968c-754f097a6c87|TRN-9c7fe166-8ced-4839-9b7b-c33b87be0347",
    "date": "2026-12-09",
    "what": "Zelle from Tucker for \"bills\"",
-   "note": "from Dani's Bank of America text; the bank feed hasn't shown it yet",
-   "account": "",
+   "account": "Adv Plus Banking- 8014 (",
    "category": "Transfer",
    "total": 4004.0,
    "kind": "from Tucker",
    "share": -4004.0,
-   "locked": true,
-   "added": "2026-12-10T11:48:30Z"
+   "added": "2026-12-10T11:48:30Z",
+   "note": "from Dani's Bank of America text; the bank feed hasn't shown it yet"
   }
  ],
- "updated": "2026-12-11 00:18 UTC"
+ "updated": "2026-12-12 00:18 UTC"
 }
